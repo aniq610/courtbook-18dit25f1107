@@ -15,16 +15,16 @@ return [
     [
         'name' => 'Ali Bin Abu',
         'email' => 'ali@courtbook.local',
-        'password_hash' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // Pass1234!
+        'password_hash' => 'PASTE_HASH_FOR_COURTPASS_1_HERE',
     ],
     [
         'name' => 'Siti Aminah',
         'email' => 'siti@courtbook.local',
-        'password_hash' => '$2y$10$eImiTXuWVxfM37uY4JANjQ==.r0/exampleHashForDemoOnly', // ganti dengan password_hash() sebenar
+        'password_hash' => 'PASTE_HASH_FOR_COURTPASS_2_HERE',
     ],
     [
         'name' => 'Danish Hakim',
         'email' => 'danish@courtbook.local',
-        'password_hash' => '$2y$10$7EqJtq98hPqEX7fNZaFWoOhi5g6x8y2kL9mN0pQ1rS2tU3vW4xY5z', // ganti dengan password_hash() sebenar
+        'password_hash' => 'PASTE_HASH_FOR_COURTPASS_3_HERE',
     ],
 ];
