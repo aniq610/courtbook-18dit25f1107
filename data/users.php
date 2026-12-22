@@ -15,16 +15,16 @@ return [
     [
         'name' => 'Ali Bin Abu',
         'email' => 'ali@courtbook.local',
-        'password_hash' => 'PASTE_HASH_FOR_COURTPASS_1_HERE',
+        'password_hash' => 'CourtPass#1',
     ],
     [
         'name' => 'Siti Aminah',
         'email' => 'siti@courtbook.local',
-        'password_hash' => 'PASTE_HASH_FOR_COURTPASS_2_HERE',
+        'password_hash' => 'CourtPass#2',
     ],
     [
         'name' => 'Danish Hakim',
         'email' => 'danish@courtbook.local',
-        'password_hash' => 'PASTE_HASH_FOR_COURTPASS_3_HERE',
+        'password_hash' => 'CourtPass#3',
     ],
 ];
