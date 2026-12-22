@@ -8,57 +8,80 @@ Course: DFP40443 - Full Stack Web Development
 Assessment: Practical Work 1
 Academic Session: II:2026/2027
 */
-
 declare(strict_types=1);
 
 namespace App\Booking;
 
 use InvalidArgumentException;
 
-class FeeCalculator
+final class FeeCalculator
 {
     /**
-     * @param array<string, array{id: string, name: string, type: string, normal_rate: float, peak_rate: float}> $courts
+     * @param array<string, array<string, mixed>> $courts
      */
-    public function __construct(private readonly array $courts)
+    public function __construct(private array $courts)
     {
     }
 
     public function calculateBookingFee(string $courtId, string $startTime, int $hours): float
     {
-        if (!isset($this->courts[$courtId])) {
-            throw new InvalidArgumentException("Invalid court ID: {$courtId}");
-        }
+        $court = $this->findCourt($courtId);
 
         if ($hours < 1 || $hours > 4) {
-            throw new InvalidArgumentException("Booking duration must be between 1 and 4 hours.");
+            throw new InvalidArgumentException('Hours must be between 1 and 4.');
         }
 
-        if (!preg_match('/^(0[8-9]|1[0-9]|2[0-1]):00$/', $startTime)) {
-            throw new InvalidArgumentException("Invalid start time: {$startTime}");
-        }
-
-        $startHour = (int) substr($startTime, 0, 2);
+        $startHour = $this->parseStartHour($startTime);
         $endHour = $startHour + $hours;
 
-        if ($startHour < 8 || $endHour > 22) {
-            throw new InvalidArgumentException("Booking must start from 08:00 and end by 22:00.");
+        if ($endHour > 22) {
+            throw new InvalidArgumentException('Booking must end by 22:00.');
         }
 
-        $court = $this->courts[$courtId];
-        $normalRate = (float) $court['normal_rate'];
-        $peakRate = (float) $court['peak_rate'];
+        $normalRate = (float) ($court['normal_rate'] ?? 0.0);
+        $peakRate = (float) ($court['peak_rate'] ?? 0.0);
 
-        $subtotal = 0.0;
+        $total = 0.0;
         for ($hour = $startHour; $hour < $endHour; $hour++) {
-            $isPeak = ($hour >= 17 && $hour < 22);
-            $subtotal += $isPeak ? $peakRate : $normalRate;
+            $total += $this->isPeakHour($hour) ? $peakRate : $normalRate;
         }
 
         if ($hours >= 3) {
-            $subtotal *= 0.90;
+            $total *= 0.9;
         }
 
-        return round($subtotal, 2);
+        return round($total, 2);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function findCourt(string $courtId): array
+    {
+        foreach ($this->courts as $key => $court) {
+            if (!is_array($court)) {
+                continue;
+            }
+            $id = (string) ($court['id'] ?? $key);
+            if ($id === $courtId) {
+                return $court;
+            }
+        }
+
+        throw new InvalidArgumentException("Unknown court ID: {$courtId}");
+    }
+
+    private function parseStartHour(string $startTime): int
+    {
+        if (preg_match('/^(0[8-9]|1[0-9]|2[0-1]):00$/', $startTime) !== 1) {
+            throw new InvalidArgumentException("Invalid start time: {$startTime}");
+        }
+
+        return (int) substr($startTime, 0, 2);
+    }
+
+    private function isPeakHour(int $hour): bool
+    {
+        return $hour >= 17 && $hour < 22;
     }
 }
