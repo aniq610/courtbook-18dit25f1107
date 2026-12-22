@@ -15,16 +15,16 @@ return [
     [
         'name' => 'Ali Bin Abu',
         'email' => 'ali@courtbook.local',
-        'password_hash' => 'CourtPass#1',
+        'password_hash' => 'CourtPass#1', // Pass1234!
     ],
     [
         'name' => 'Siti Aminah',
         'email' => 'siti@courtbook.local',
-        'password_hash' => 'CourtPass#2',
+        'password_hash' => 'CourtPass#2', // ganti dengan password_hash() sebenar
     ],
     [
         'name' => 'Danish Hakim',
         'email' => 'danish@courtbook.local',
-        'password_hash' => 'CourtPass#3',
+        'password_hash' => 'CourtPass#3', // ganti dengan password_hash() sebenar
     ],
 ];
